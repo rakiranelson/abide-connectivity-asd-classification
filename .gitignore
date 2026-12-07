@@ -1,3 +1,4 @@
 .vscode/
 venv/
-nilearn_data
+nilearn_data/
+.ipynb_checkpoints/
