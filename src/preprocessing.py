@@ -6,6 +6,25 @@ This module that the data is clean for computing the connectivity matrix.
 
 import numpy as np
 import pandas as pd
+import joblib
+from pathlib import Path
+
+ROOT_DIR = Path.cwd()
+DEFAULT_DATA_DIR = ROOT_DIR / "data" / "processed"
+
+def save_cleaned_data(time_series, phenotypic, save_dir=DEFAULT_DATA_DIR):
+    save_dir = Path(save_dir)
+    save_dir.mkdir(parents=True, exist_ok=True)
+
+    joblib.dump(time_series, save_dir / "time_series.joblib")
+    phenotypic.to_csv(save_dir / "phenotypic.csv", index=False)
+
+def load_cleaned_data(save_dir):
+    save_dir = Path(save_dir)
+    time_series = joblib.load(save_dir / "time_series.joblib")
+    phenotypic = pd.read_csv(save_dir / "phenotypic.csv")
+    
+    return time_series, phenotypic
 
 def clean_abide_data(data):
     """
@@ -45,7 +64,7 @@ def verify_region_counts(time_series):
     distinct_region_counts = {subject.shape[1] for subject in time_series}
     assert len(distinct_region_counts) == 1, f"{distinct_region_counts} distinct region counts. Should be 1."
     
-
+    
 if __name__ == "__main__":
     from load_data import load_abide
 
