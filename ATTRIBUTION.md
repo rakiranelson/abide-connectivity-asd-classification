@@ -9,6 +9,7 @@ https://nilearn.github.io/dev/modules/generated/nilearn.datasets.fetch_abide_pcp
 https://nilearn.github.io/dev/modules/generated/nilearn.datasets.fetch_atlas_aal.html
 https://nilearn.github.io/dev/modules/plotting.html
 
-
+References
+https://w.mriquestions.com/correlation-analysis.html
 
 <!-- https://www.kaggle.com/datasets/abushayid/abide-dataset -->

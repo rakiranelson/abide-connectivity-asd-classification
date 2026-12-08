@@ -1,0 +1,1 @@
+# load → clean → build connectivity matrices → extract features → train/test split → train baseline model + your PyTorch model → evaluate.
