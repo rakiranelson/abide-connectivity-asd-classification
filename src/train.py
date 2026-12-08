@@ -25,6 +25,24 @@ from models import BaselineLinear, CustomMLP
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 print(f"Using device: {device}")
 
+from sklearn.metrics import precision_score, recall_score, f1_score
+
+def compute_metrics(model, val_loader, device):
+    model.eval()
+    all_preds, all_labels = [], []
+    with torch.no_grad():
+        for features, labels in val_loader:
+            features, labels = features.to(device), labels.to(device)
+            preds = model(features).argmax(dim=1)
+            all_preds.extend(preds.cpu().tolist())
+            all_labels.extend(labels.cpu().tolist())
+
+    return {
+        "precision": precision_score(all_labels, all_preds),
+        "recall": recall_score(all_labels, all_preds),
+        "f1": f1_score(all_labels, all_preds),
+    }
+
 def train_classifier(model_class, X_train, y_train, X_val, y_val,
                       num_epochs=50, patience=3, lr=0.001, batch_size=32, 
                       device=torch.device('cpu'), **model_kwargs):
@@ -68,6 +86,7 @@ def train_classifier(model_class, X_train, y_train, X_val, y_val,
             predicted = model(features)
             loss = criterion(predicted, labels)
             loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=5.0) # gradient clipping
             optimizer.step()
 
             epoch_loss += loss.item()
@@ -108,8 +127,10 @@ def train_classifier(model_class, X_train, y_train, X_val, y_val,
     end_time = time.time()
     total_time = end_time - start_time
     avg_time_per_epoch = total_time / current_epoch
+    
+    metrics = compute_metrics(model, val_loader, device)
 
-    return train_losses, val_accuracies, best_val_acc, model.parameters(), avg_time_per_epoch, model
+    return train_losses, val_accuracies, best_val_acc, metrics, model.parameters(), avg_time_per_epoch, model
 
 def run_cross_validation(model_class, phenotypic, time_series, n_splits=5,
                           num_epochs=50, patience=3, lr=0.001, batch_size=32, emphasize_corr=False,
@@ -120,6 +141,7 @@ def run_cross_validation(model_class, phenotypic, time_series, n_splits=5,
     """
     folds = get_stratified_fold_indices(phenotypic, n_splits=n_splits)
     fold_accuracies = []
+    fold_metrics = []
 
     for fold_num, (train_idx, val_idx) in enumerate(folds):
         print(f"\n=== Fold {fold_num} ===")
@@ -135,7 +157,7 @@ def run_cross_validation(model_class, phenotypic, time_series, n_splits=5,
         y_train = (train_pheno["DX_GROUP"] - 1).values  # 0 = ASD
         y_val = (val_pheno["DX_GROUP"] - 1).values       #1 = control
 
-        train_losses, val_accuracies, best_val_acc, _, _, _ = train_classifier(
+        train_losses, val_accuracies, best_val_acc, metrics, _, _, _ = train_classifier(
             model_class,
             X_train, y_train, X_val, y_val,
             num_epochs=num_epochs, patience=patience, lr=lr, batch_size=batch_size,
@@ -145,19 +167,21 @@ def run_cross_validation(model_class, phenotypic, time_series, n_splits=5,
         )
 
         print(f"Fold {fold_num} best validation accuracy: {best_val_acc:.4f}")
+        print(f"Fold {fold_num} metrics: {metrics}")
         
         plot_training_curves(train_losses, 
                              val_accuracies, 
                              fold_num, model_name=model_class.__name__
         )
         fold_accuracies.append(best_val_acc)
+        fold_metrics.append(metrics)
         
     
     fold_accuracies = np.array(fold_accuracies)
     print(f"\nFold accuracies: {fold_accuracies}")
     print(f"Mean accuracy: {fold_accuracies.mean():.4f} +/- {fold_accuracies.std():.4f}")
 
-    return fold_accuracies
+    return fold_accuracies, fold_metrics
 
 def get_total_params(model_params):
     total_params = 0
