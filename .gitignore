@@ -2,3 +2,4 @@
 venv/
 nilearn_data/
 .ipynb_checkpoints/
+data/raw
