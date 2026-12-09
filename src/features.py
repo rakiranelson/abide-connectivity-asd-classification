@@ -7,8 +7,7 @@ import numpy as np
 from nilearn.connectome import sym_matrix_to_vec
 
 def extract_features(matrices, discard_diagonal=True, emphasize_corr=False):
-    # returns the flattened lower triangular part of an array
-    features = sym_matrix_to_vec(matrices, discard_diagonal=discard_diagonal)
+    features = sym_matrix_to_vec(matrices, discard_diagonal=discard_diagonal) # returns the flattened lower triangular part of an array
     
     if emphasize_corr:
         features = np.sign(features) * features**2

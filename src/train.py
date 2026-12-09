@@ -1,10 +1,12 @@
 """
-load → clean → build connectivity matrices → extract features → train/test split → train baseline model + your PyTorch model → evaluate.
+Cross-validated training and evaluation.
 
-Cross-validated training and evaluation. Mirrors the train_classifier()
-pattern from the course MLP assignment: same early-stopping loop, same
-per-epoch loss/accuracy tracking, same device-aware model/data placement.
+Partially adapted from HW4 1-Recognition.ipynb
+
 """
+import json
+import pandas as pd
+from pathlib import Path
 
 import time
 import numpy as np
@@ -19,6 +21,7 @@ from features import extract_features
 from split_data import get_stratified_fold_indices, get_selected_time_series_data
 from plot import plot_training_curves
 from models import BaselineLinear, CustomMLP
+from utils import average_fold_accuracies, average_metrics
 
 
 # Check GPU availability, fall back to CPU
@@ -28,6 +31,9 @@ print(f"Using device: {device}")
 from sklearn.metrics import precision_score, recall_score, f1_score
 
 def compute_metrics(model, val_loader, device):
+    
+    # This was the last code block/function added to this file. I told AI to generate for it (fully)
+    
     model.eval()
     all_preds, all_labels = [], []
     with torch.no_grad():
@@ -133,12 +139,15 @@ def train_classifier(model_class, X_train, y_train, X_val, y_val,
     return train_losses, val_accuracies, best_val_acc, metrics, model.parameters(), avg_time_per_epoch, model
 
 def run_cross_validation(model_class, phenotypic, time_series, n_splits=5,
-                          num_epochs=50, patience=3, lr=0.001, batch_size=32, emphasize_corr=False,
-                          device=torch.device('cpu'), **model_kwargs):
+                         num_epochs=50, patience=3, lr=0.001, batch_size=32,
+                         emphasize_corr=False, connectivity_kind="tangent", run_label=None,
+                         device=torch.device('cpu'), **model_kwargs):
     """
     Run stratified k-fold cross-validation for a given model class and
     hyperparameters
     """
+    
+    run_name = run_label if run_label is not None else model_class.__name__
     folds = get_stratified_fold_indices(phenotypic, n_splits=n_splits)
     fold_accuracies = []
     fold_metrics = []
@@ -149,7 +158,7 @@ def run_cross_validation(model_class, phenotypic, time_series, n_splits=5,
         train_series, train_pheno = get_selected_time_series_data(time_series, phenotypic, train_idx)
         val_series, val_pheno = get_selected_time_series_data(time_series, phenotypic, val_idx)
 
-        train_matrices, conn = compute_connectivity_matrices(train_series, kind="tangent")
+        train_matrices, conn = compute_connectivity_matrices(train_series, kind=connectivity_kind)
         val_matrices, _ = compute_connectivity_matrices(val_series, conn=conn)
 
         X_train = extract_features(train_matrices, emphasize_corr=emphasize_corr)
@@ -171,7 +180,8 @@ def run_cross_validation(model_class, phenotypic, time_series, n_splits=5,
         
         plot_training_curves(train_losses, 
                              val_accuracies, 
-                             fold_num, model_name=model_class.__name__
+                             fold_num, 
+                             model_name=run_name
         )
         fold_accuracies.append(best_val_acc)
         fold_metrics.append(metrics)
@@ -183,21 +193,46 @@ def run_cross_validation(model_class, phenotypic, time_series, n_splits=5,
 
     return fold_accuracies, fold_metrics
 
-def get_total_params(model_params):
-    total_params = 0
-    for p in model_params:
-        total_params += p.numel()
-    return total_params
+def save_final_results(fold_accuracies, fold_metrics, model_name, save_dir="results/final_eval"):
+     # Asked AI for boiler plate for a function to save results (modified from save_tuning_results() in tuning.py)
+        
+    out_dir = Path(save_dir) / model_name
+    out_dir.mkdir(parents=True, exist_ok=True)
 
+    summary = average_fold_accuracies(fold_accuracies)  # mean_accuracy, std_accuracy
+    summary.update(average_metrics(fold_metrics))       # precision, recall, f1
+    pd.DataFrame([summary]).to_csv(out_dir / "summary.csv", index=False)
+
+    return summary
 
 if __name__ == "__main__":
+    # AI generated the print statements to tell where we are in the code execution
+    
+    print("Script started.")
+
+    print("Loading ABIDE data...")
     data = load_abide()
     time_series, phenotypic = clean_abide_data(data)
-    
-    fold_accuracies = run_cross_validation(
-        BaselineLinear, phenotypic, time_series,
-        n_splits=5, num_epochs=50, patience=3, lr=0.001, batch_size=32,
-        device=device,
+    print(f"{len(time_series)} subjects ready.")
+
+    # Winning hyperparameters and design choices
+    BEST_LR = 0.001
+    BEST_BATCH_SIZE = 32
+    BEST_NUM_EPOCHS = 30
+    EMPHASIZE_CORR = False
+    USE_TANH = False
+    CONNECTIVITY_KIND = "tangent"
+
+    fold_accuracies, fold_metrics = run_cross_validation(
+        CustomMLP, phenotypic, time_series,
+        n_splits=5, device=device,
+        lr=BEST_LR, batch_size=BEST_BATCH_SIZE, num_epochs=BEST_NUM_EPOCHS,
+        emphasize_corr=EMPHASIZE_CORR, use_tanh=USE_TANH,
+        connectivity_kind=CONNECTIVITY_KIND,
+        run_label=f"{CustomMLP.__name__}_final_kfold"
     )
+
+    print("\nFINAL CUSTOMMLP CROSS-VALIDATION COMPLETE")
+    print(fold_accuracies, fold_metrics)
     
-    
+    save_final_results(fold_accuracies, fold_metrics, model_name=CustomMLP.__name__)

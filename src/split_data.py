@@ -6,6 +6,7 @@ def get_stratified_fold_indices(phenotypic, n_splits=5, random_state=2026, label
     Returns a list of training and validation indices, one pair per fold
 
     """
+    # I asked AI how to use StratifiedGroupKFold with mulitple groups 
     if labels is None:
         labels = phenotypic["DX_GROUP"].astype(str) + "_" + phenotypic["SITE_ID"].astype(str)
     

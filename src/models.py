@@ -1,9 +1,7 @@
 import torch.nn as nn
 
 class BaselineLinear(nn.Module):
-    """Logistic-regression-style baseline: one linear layer, no hidden
-    layers, no nonlinearity. This is the sanity-check floor the custom
-    model (added later) needs to beat."""
+    """Classifer with one linear layer baseline"""
     def __init__(self, n_features):
         super().__init__()
         self.out = nn.Linear(n_features, 2)

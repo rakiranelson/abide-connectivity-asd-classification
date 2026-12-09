@@ -1,7 +1,7 @@
-# adapted from HW4 1-Recognition.ipynb assignment
 from pathlib import Path
 from matplotlib import pyplot as plt
 
+# adapted from HW4 1-Recognition.ipynb assignment
 def plot_training_curves(train_losses, val_accuracies, fold_num, model_name, save_dir="results/val_figs"):
     
     """Plot training loss and validation accuracy curves.

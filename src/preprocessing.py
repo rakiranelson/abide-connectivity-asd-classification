@@ -13,6 +13,8 @@ ROOT_DIR = Path.cwd()
 DEFAULT_DATA_DIR = ROOT_DIR / "data" / "processed"
 
 def save_cleaned_data(time_series, phenotypic, save_dir=DEFAULT_DATA_DIR):
+    # Ask AI help draft a function to save a cleaned dataset
+    
     save_dir = Path(save_dir)
     save_dir.mkdir(parents=True, exist_ok=True)
 
@@ -20,6 +22,8 @@ def save_cleaned_data(time_series, phenotypic, save_dir=DEFAULT_DATA_DIR):
     phenotypic.to_csv(save_dir / "phenotypic.csv", index=False)
 
 def load_cleaned_data(save_dir):
+    # Ask AI help draft a function to load saved data
+        
     save_dir = Path(save_dir)
     time_series = joblib.load(save_dir / "time_series.joblib")
     phenotypic = pd.read_csv(save_dir / "phenotypic.csv")
@@ -51,9 +55,9 @@ def report_dx_group_balance(phenotypic):
     """
     Print dataset group balance and a cross-tab of site vs. diagnosis group, so site imbalance is visible and can be accounted for later
     """
-    
     print(phenotypic["DX_GROUP"].value_counts())
     
+    # AI helped me find the syntax to make the crosstab using pandas
     crosstab = pd.crosstab(phenotypic["SITE_ID"], phenotypic["DX_GROUP"])
     print(crosstab)
     
