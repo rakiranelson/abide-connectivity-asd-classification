@@ -1,9 +1,7 @@
 """
-Gradient-based feature attribution ("Grad-CAM equivalent" for the MLP).
+Gradient-based feature attribution
 
-Computes a gradient x input attribution score per CC200 region and saves it
-to results/region_attribution/<model_name>.csv. Plotting is done separately
-in notebooks/region_attribution_plot.ipynb -- this script only computes.
+Computes a gradient x input attribution score per CC200 region and saves the result
 """
 import numpy as np
 import pandas as pd
