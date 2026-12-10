@@ -34,12 +34,14 @@ is available` error. Force CPU mode instead:
 CUDA_VISIBLE_DEVICES="" python3 your_script.py
 ```
 
-## (Optional) Running the exploratory notebook
+## (Optional) Running the `exploration.ipynb` and `region_attribution.ipynb` notebooks
 
-`notebooks/exploration.ipynb` is not part of the training/classification
+[exploration.ipynb](../notebooks/exploration.ipynb) is not part of the training/classification
 pipeline. It's exploratory analysis used to decide on CC200 over AAL as the
 parcellation atlas. If you want to re-run it, you'll additionally need the
 raw CC200 atlas image, which does not download automatically:
 
 1. Download the CC200 ROI atlas from http://preprocessed-connectomes-project.org/abide/Pipelines.html and then click [Atlas]
 2. Place it at: `data/atlases/cc200_roi_atlas.nii.gz`
+
+You will also need the CC200 ROI atlas to recreate the CC2200 region attribution plots in [region_attribution_plots.ipynb](../notebooks/region_attribution_plots.ipynb)

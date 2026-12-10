@@ -36,8 +36,9 @@ winning values it found are already hardcoded as constants (`BEST_LR`, `BEST_BAT
 ### 2. Run the pipeline 
 
 ```bash
-# Compare design choices (ReLU vs. tanh, emphasize_corr on/off)
+# Compare design choices (ReLU vs. tanh, emphasize_corr on/off) and (tangent-space vs pearson correlation)
 python3 -u src/design_choice_comparison.py
+python3 -u src/connectivity_comparison.py
 
 # Compare BaselineLinear vs. CustomMLP architectures
 python3 -u src/architecture_comparison.py
@@ -50,7 +51,7 @@ python3 -u src/train.py
 python3 -u src/final_model.py
 ```
 
-Results land in:
+Results will land in:
 - `results/tuning/summary.csv`
 - `results/architecture_comparison/summary.csv`
 - `results/design_comparison/summary.csv`
@@ -59,20 +60,28 @@ Results land in:
 If your GPU isn't supported by the installed PyTorch build, see the GPU
 notes in `SETUP.md` for the CPU fallback.
 
+### 3. Recreate CC200 region attribution plots (option)
+1. Compute the region attributions.
+```bash
+python3 -u src/region_attribution.py
+```
+2. Create the plots and saved them by running the [region_attribution_plots.ipynb](notebooks/region_attribution_plots.ipynb) notebook.
+> Find the plots in the `results/region_attribution/` directory
+
 # Evaluation
 
-<!-- _TODO: fill in with final results once available._
+The final `CustomMLP` model reaches **69.1% mean accuracy** on 5-fold stratified cross-validation, well above a majority-class baseline of 53.7% (predicting every subject as the more common class, 468/871 subjects).
 
-Final cross-validation results for `CustomMLP` (5-fold, stratified by diagnosis group) are saved in
-[`results/final_eval/CustomMLP/fold_results.csv`](results/final_eval/CustomMLP/fold_results.csv) and
-[`run_info.json`](results/final_eval/CustomMLP/run_info.json).
+| Metric | Value |
+|---|---|
+| Validation accuracy | 0.6912 ± 0.0193 |
+| Precision | 0.6942 |
+| Recall | 0.7439 |
+| F1 | 0.7166 |
 
-| Model | Mean Accuracy | Std | Precision | Recall | F1 |
-|---|---|---|---|---|---|
-| BaselineLinear | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| CustomMLP | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+Metrics are recorded in [HERE](results/final_eval/CustomMLP/summary.csv).
 
-_(Consider including a sample training-curve screenshot from `results/val_figs/` here.)_ -->
+For a deeper look at design-choice comparisons, how this compares to published ABIDE benchmarks, and region-level interpretability, see [`docs/results_summary.md`](docs/results_summary.md).
 
 # Video Links
 

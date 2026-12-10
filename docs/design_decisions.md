@@ -8,7 +8,7 @@ I was initially drawn to ReLU because it's the most commonly used activation fun
 
 There's also disagreement within prior ABIDE/connectome research about whichactivation function performs better for fMRI-derived classification tasks. So rather than picking one, I kept ReLU as the default and added `use_tanh` as a configurable switch, so both could be run through the exact same cross-validation setup and compared directly on this dataset.
 
-**Result:** *[fill in once `design_choice_comparison.py` finishes running — mean accuracy and metrics for `use_tanh=False` vs. `use_tanh=True`]*
+> Note: ReLU achieved a higher accuracy than tanh for `CustomMLP`. Go [Here](./results_summary.md) for details.
 
 ## Signed-squaring vs. GCN-style node-strength normalization
 
@@ -17,11 +17,14 @@ Early on I was looking for ways to bring feature engineering into the pipeline b
 Looking more into how GCN-style approaches normalize connectivity matrices, I found that their normalization scheme suppresses the influence of high-degree regions (hub-like areas) rather than amplifying it. I could have inverted the formula to amplify hub dominance instead, which would have pushed the features toward emphasizing hub-based structures, but
 that wasn't the direction I wanted for this project, which wasn't meant to be hub-focused.
 
-So I switched to signed squaring instead, which works at the per-connection level, independent of any region's overall connectivity strength. Squaring each value makes weak connections shrink further toward 0, while strong connections shrink by comparatively less since squaring always makes the raw number (>1) closer to zero. This would widen the relative gap between weak and strong connections.
+So I switched to **signed squaring** instead (i.e., `emphasize_corr`), which works at the per-connection level, independent of any region's overall connectivity strength. Squaring each value makes weak connections shrink further toward 0, while strong connections shrink by comparatively less since squaring always makes the raw number (>1) closer to zero. This would widen the relative gap between weak and strong connections.
 
 ## Tangent-space vs. correlation connectivity
 
 I read about different ways a reprsenting correlation matrices for functional connectivity, but going in, I didn't know whether tangent-space projection or raw Pearson correlation would produce better features for this specific classification task and dataset. Given how much time the finding good hyperparameter sweep was already taking (4-5 hrs), I decided not to spend additional cross-validation runs testing both myself, and instead leaned on the fact that prior functional-connectivity classification papers found that tangent-space projection outperforming raw correlation including on this dataset, ABIDE. 
+
+> Note: Tangent-space achieved a higher accuracy than correlation connectivity for `CustomMLP`. Go [Here](./results_summary.md) for details.
+
 
 ## LayerNorm vs. BatchNorm
 
