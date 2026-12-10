@@ -140,7 +140,7 @@ def train_classifier(model_class, X_train, y_train, X_val, y_val,
 
 def run_cross_validation(model_class, phenotypic, time_series, n_splits=5,
                          num_epochs=50, patience=3, lr=0.001, batch_size=32,
-                         emphasize_corr=False, connectivity_kind="tangent", run_label=None,
+                         emphasize_corr=False, connectivity_kind="tangent", run_label=None, skip_plots=False,
                          device=torch.device('cpu'), **model_kwargs):
     """
     Run stratified k-fold cross-validation for a given model class and
@@ -178,11 +178,12 @@ def run_cross_validation(model_class, phenotypic, time_series, n_splits=5,
         print(f"Fold {fold_num} best validation accuracy: {best_val_acc:.4f}")
         print(f"Fold {fold_num} metrics: {metrics}")
         
-        plot_training_curves(train_losses, 
-                             val_accuracies, 
-                             fold_num, 
-                             model_name=run_name
-        )
+        if not skip_plots:
+            plot_training_curves(train_losses, 
+                                 val_accuracies, 
+                                 fold_num, 
+                                 model_name=run_name
+            )
         fold_accuracies.append(best_val_acc)
         fold_metrics.append(metrics)
         

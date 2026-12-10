@@ -65,6 +65,7 @@ def try_hyperparameter_combinations(model_class, phenotypic, time_series, learni
                     model_class, phenotypic, time_series,
                     n_splits=n_splits, device=device,
                     lr=lr, batch_size=batch_size, num_epochs=num_epochs,
+                    skip_plots=True,
                 )
 
                 results.append({
