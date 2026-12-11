@@ -12,7 +12,7 @@ A machine learning pipeline that classifies autism spectrum disorder (ASD) vs. t
 
 # Motivation
 
-Autism Spectrum Disorder (ASD) is typically diagnosed through behavioral observation, which is subjective and often happens later in childhood. Functional connectivity research has looked for brain connectivity patterns that could serve as more objective biomarkers for ASD. A lot of that work has used [ABIDE](https://fcon_1000.projects.nitrc.org/indi/abide/) as the standard public dataset, including [Nielsen et al. (2013)] and [Heinsfeld et al. (2018)](https://pubmed.ncbi.nlm.nih.gov/29034163/), with reported classification accuracies in the 60–70% range.
+Autism Spectrum Disorder (ASD) is typically diagnosed through behavioral observation, which is subjective and often happens later in childhood. Functional connectivity research has looked for brain connectivity patterns that could serve as more objective biomarkers for ASD. A lot of that work has used [ABIDE](https://fcon_1000.projects.nitrc.org/indi/abide/) as the standard public dataset, including [Nielsen et al. (2013)](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2013.00599/full) and [Heinsfeld et al. (2018)](https://pubmed.ncbi.nlm.nih.gov/29034163/), with reported classification accuracies in the 60–70% range.
 
 # What it Does
 
@@ -57,7 +57,7 @@ Results will land in:
 - `models/<model_name>/model.pt` — final saved model weights
 
 If your GPU isn't supported by the installed PyTorch build, see the GPU
-notes in `SETUP.md` for the CPU fallback.
+notes in [SETUP.md](SETUP.md) for the CPU fallback.
 
 ### 3. Recreate CC200 region attribution plots (option)
 1. Compute the region attributions.
@@ -84,8 +84,13 @@ For a deeper look at design-choice comparisons, how this compares to published A
 
 # Video Links
 
-<!-- - **Project Demo:** _(link coming soon)_
-- **Technical Walkthrough:** _(link coming soon)_ -->
+### Project Demo:
+
+[`videos/project_demo.mp4`](videos/project_demo.mp4)
+
+### Technical Walkthrough:
+
+[`videos/technical_walkthrough.mp4`](videos/technical_walkthrough.mp4)
 
 # Individual Contributions
 

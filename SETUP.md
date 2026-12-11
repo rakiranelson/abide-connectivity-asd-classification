@@ -4,7 +4,7 @@
 
 - Developed and tested with Python 3.11 (likely works with other 3.x versions, but that hasn't been tested)
 - Internet access on first run.
-  > The ABIDE dataset downloads automatically the first time you run any of the pipeline scripts (see [README Quick Start](README.md#quick-start)),so the first run will take longer than subsequent ones
+  > The ABIDE dataset downloads automatically the first time you run any of the pipeline scripts (see [README Quick Start](README.md#quick-start)), so the first run will take longer than subsequent ones
 
 ## 1. Clone and install dependencies
 
@@ -34,10 +34,7 @@ CUDA_VISIBLE_DEVICES="" python3 <the_script>.py
 
 [exploration.ipynb](../notebooks/exploration.ipynb) is not part of the training/classification
 pipeline. It's exploratory analysis used to decide on CC200 over AAL as the
-parcellation atlas. If you want to re-run it, you'll additionally need the
-raw CC200 atlas image, which does not download automatically:
-
-1. Download the CC200 ROI atlas from http://preprocessed-connectomes-project.org/abide/Pipelines.html and then click [Atlas]
-2. Place it at: `data/atlases/cc200_roi_atlas.nii.gz`
-
-You will also need the CC200 ROI atlas to recreate the CC2200 region attribution plots in [region_attribution_plots.ipynb](../notebooks/region_attribution_plots.ipynb)
+parcellation atlas. The CC200 ROI atlas needed to run this (and
+[region_attribution_plots.ipynb](../notebooks/region_attribution_plots.ipynb))
+is already included in the repo at `data/atlases/cc200_roi_atlas.nii.gz`, so
+no extra setup is needed.

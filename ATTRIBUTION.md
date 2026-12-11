@@ -46,11 +46,11 @@ connectivity matrices, extracting features, and plotting brain images.
 ## Domain References
 
 Background reading used to understand the clinical and methodological context of this project:
-- "Promises, Pitfalls, and Basic Guidelines for Applying Machine Learning Classifiers to Psychiatric
-  Imaging Data, with Autism as an Example"
-- "Standardizing human brain parcellations"
-- https://w.mriquestions.com/correlation-analysis.html
-- https://github.com/neurodata/neuroparc
+- ["Promises, Pitfalls, and Basic Guidelines for Applying ML Classifiers to Psychiatric Imaging Data"](https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2016.00177/full
+) — Kassraian-Fard et al. (2016)
+- ["Standardizing Human Brain Parcellations"](https://www.nature.com/articles/s41597-021-00849-3) — Lawrence et al. (2021)
+- ["Correlation Analysis"](https://w.mriquestions.com/correlation-analysis.html) — A.D. Elster, mriquestions.com
+- ["neuroparc"](https://github.com/neurodata/neuroparc) — NeuroData
 
 ## Code Adapted From Course Materials
 
