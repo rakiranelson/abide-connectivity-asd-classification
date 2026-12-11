@@ -1,6 +1,6 @@
 # ABIDE Connectivity-Based Autism Classification
 
-A machine learning pipeline that classifies autism spectrum disorder (ASD) vs. typically-developing controls from resting-state fMRI functional connectivity, using the ABIDE Preprocessed Connectomes Project dataset. A custom PyTorch MLP is evaluated against a logistic-regression baseline using stratified k-fold cross-validation.
+A machine learning pipeline that classifies autism spectrum disorder (ASD) vs. typically-developing controls from resting-state fMRI functional connectivity, using the [ABIDE Preprocessed Connectomes Project](http://preprocessed-connectomes-project.org/abide/) dataset. A custom PyTorch MLP is evaluated against a logistic-regression baseline using stratified k-fold cross-validation.
 
 ## Table of Contents
 
@@ -10,12 +10,13 @@ A machine learning pipeline that classifies autism spectrum disorder (ASD) vs. t
 * [Video Links](#video-links)
 * [Individual Contributions](#individual-contributions)
 
+# Motivation
+
+Autism Spectrum Disorder (ASD) is typically diagnosed through behavioral observation, which is subjective and often happens later in childhood. Functional connectivity research has looked for brain connectivity patterns that could serve as more objective biomarkers for ASD. A lot of that work has used [ABIDE](https://fcon_1000.projects.nitrc.org/indi/abide/) as the standard public dataset, including [Nielsen et al. (2013)] and [Heinsfeld et al. (2018)](https://pubmed.ncbi.nlm.nih.gov/29034163/), with reported classification accuracies in the 60–70% range.
+
 # What it Does
 
-This project loads preprocessed resting-state fMRI data from the ABIDE dataset (via `nilearn`), builds functional connectivity matrices for each subject from CC200 region-of-interest time series, and extracts flattened connectivity features for classification. Two models are trained and compared: a `BaselineLinear` logistic-regression-style modeland a custom `CustomMLP` architecture. Both are evaluated using stratified k-fold cross-validation, which preserves the ratio
-of ASD-to-control subjects in each fold. Training/validation loss and accuracy curves are saved per
-fold, and precision, recall, and F1 are computed in addition to accuracy. A hyperparameter search
-(learning rate, batch size, number of epochs) was run to select the final model configuration.
+This project loads preprocessed resting-state fMRI data from the ABIDE dataset (via `nilearn`), builds functional connectivity matrices for each subject from CC200 region-of-interest time series, and extracts flattened connectivity features for classification. Two models are trained and compared: a `BaselineLinear` logistic-regression-style modeland a custom `CustomMLP` architecture. Both are evaluated using stratified k-fold cross-validation, which preserves the ratio of ASD-to-control subjects and site representation in each fold. Training/validation loss and accuracy curves are saved per fold, and precision, recall, and F1 are computed in addition to accuracy. A hyperparameter search (learning rate, batch size, number of epochs) was run to select the final model configuration.
 
 # Quick Start
 Make sure you've completed [SETUP.md](SETUP.md) first (environment created,
@@ -27,11 +28,9 @@ dependencies installed).
 python3 -u src/tuning.py
 ```
 
-This searches over learning rates, batch sizes, and epoch counts and saves
-results to `results/tuning/summary.csv`. This is the slowest step and took ~5 hours.
+This searches over learning rates, batch sizes, and epoch counts and saves results to `results/tuning/summary.csv`. This is the slowest step and took ~5 hours.
 
-**This step is optional** as the
-winning values it found are already hardcoded as constants (`BEST_LR`, `BEST_BATCH_SIZE`, `BEST_NUM_EPOCHS`) at the top of the scripts below, so you don't need to re-run this to use the rest of the pipeline. Run it only if you want to reproduce or verify the search yourself.
+**This step is optional** as the winning values it found are already hardcoded as constants (`BEST_LR`, `BEST_BATCH_SIZE`, `BEST_NUM_EPOCHS`) at the top of the scripts below, so you don't need to re-run this to use the rest of the pipeline. Run it only if you want to reproduce or verify the search yourself.
 
 ### 2. Run the pipeline 
 
@@ -81,7 +80,7 @@ The final `CustomMLP` model reaches **69.1% mean accuracy** on 5-fold stratified
 
 Metrics are recorded in [HERE](results/final_eval/CustomMLP/summary.csv).
 
-For a deeper look at design-choice comparisons, how this compares to published ABIDE benchmarks, and region-level interpretability, see [`docs/results_summary.md`](docs/results_summary.md).
+For a deeper look at design-choice comparisons, how this compares to published ABIDE benchmarks, and region-level interpretability, see [`docs/design_decisions.md`](docs/design_decisions.md) and[`docs/results_summary.md`](docs/results_summary.md) .
 
 # Video Links
 

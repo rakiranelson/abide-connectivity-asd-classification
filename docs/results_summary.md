@@ -14,6 +14,11 @@ Below is the performance of the `CustomMLP` model that uses:
 
 ### Mean performance metrics across the 5 folds (recorded [HERE](../results/final_eval/CustomMLP/summary.csv)):
 
+<img src="../results/val_figs/CustomMLP_final_kfold/0.png" width="30%" /><img src="../results/val_figs/CustomMLP_final_kfold/1.png" width="30%" /><img src="../results/val_figs/CustomMLP_final_kfold/2.png" width="30%" />
+
+<img src="../results/val_figs/CustomMLP_final_kfold/3.png" width="30%" /><img src="../results/val_figs/CustomMLP_final_kfold/4.png" width="30%" />
+
+
 | metric | value |
 |---|---|
 | Validation accuracy | 0.6912 ± 0.0193 |

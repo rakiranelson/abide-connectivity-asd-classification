@@ -2,10 +2,9 @@
 
 ## Requirements
 
-- Python 3.11+
-- Internet access on first run — the ABIDE dataset downloads automatically
-  the first time you run any pipeline script (see README Quick Start), so
-  that first run will take longer than subsequent ones
+- Developed and tested with Python 3.11 (likely works with other 3.x versions, but that hasn't been tested)
+- Internet access on first run.
+  > The ABIDE dataset downloads automatically the first time you run any of the pipeline scripts (see [README Quick Start](README.md#quick-start)),so the first run will take longer than subsequent ones
 
 ## 1. Clone and install dependencies
 
@@ -24,14 +23,11 @@ pip install -r requirements.txt
 
 ## 2. GPU notes
 
-This project runs on either CPU or GPU via `torch`. If you're on a GPU that
-isn't supported by the installed PyTorch build (for example, older Tesla
-P100-class GPUs — compute capability 6.0 — aren't supported by newer
-`torch+cuXXX` wheels), you'll see a `torch.AcceleratorError: no kernel image
-is available` error. Force CPU mode instead:
+This project runs on either CPU or GPU via `torch`. If you're on a GPU that isn't supported by the installed PyTorch build and get a `torch.AcceleratorError: no kernel image
+is available` error, force CPU mode instead by running:
 
 ```bash
-CUDA_VISIBLE_DEVICES="" python3 your_script.py
+CUDA_VISIBLE_DEVICES="" python3 <the_script>.py
 ```
 
 ## (Optional) Running the `exploration.ipynb` and `region_attribution.ipynb` notebooks
