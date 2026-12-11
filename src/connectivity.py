@@ -4,10 +4,13 @@ Builds a connectivity matrix per subject from their region time series, using ni
 
 from nilearn.connectome import ConnectivityMeasure
 
+
 def compute_connectivity_matrices(time_series, kind="correlation", conn=None):
-    
-    if conn is None: 
-        conn = ConnectivityMeasure(kind=kind) # make ConnectivityMeasure obj to fit + transform
+
+    if conn is None:
+        conn = ConnectivityMeasure(
+            kind=kind
+        )  # make ConnectivityMeasure obj to fit + transform
         matrices = conn.fit_transform(time_series)
     else:
         matrices = conn.transform(time_series)
@@ -16,7 +19,7 @@ def compute_connectivity_matrices(time_series, kind="correlation", conn=None):
 
 
 if __name__ == "__main__":
-    from load_data import load_abide
+    from data.load_data import load_abide
     from preprocessing import clean_abide_data
 
     data = load_abide(n_subjects=40)

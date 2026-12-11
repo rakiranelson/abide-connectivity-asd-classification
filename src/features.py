@@ -3,20 +3,24 @@ Turns each subject's connectivity matrix into a flat feature vector a model can 
 
 Uses nilearn.connectome.sym_matrix_to_vec https://nilearn.github.io/dev/modules/connectome.html
 """
+
 import numpy as np
 from nilearn.connectome import sym_matrix_to_vec
 
+
 def extract_features(matrices, discard_diagonal=True, emphasize_corr=False):
-    features = sym_matrix_to_vec(matrices, discard_diagonal=discard_diagonal) # returns the flattened lower triangular part of an array
-    
+    features = sym_matrix_to_vec(
+        matrices, discard_diagonal=discard_diagonal
+    )  # returns the flattened lower triangular part of an array
+
     if emphasize_corr:
         features = np.sign(features) * features**2
-    
+
     return features
-    
+
 
 if __name__ == "__main__":
-    from load_data import load_abide
+    from data.load_data import load_abide
     from preprocessing import clean_abide_data
     from connectivity import compute_connectivity_matrices
 

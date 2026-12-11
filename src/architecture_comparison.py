@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 from train import run_cross_validation, device
-from load_data import load_abide
+from data.load_data import load_abide
 from preprocessing import clean_abide_data
 from models import BaselineLinear, CustomMLP
 from utils import average_fold_accuracies, average_metrics
@@ -13,15 +13,19 @@ from utils import average_fold_accuracies, average_metrics
 
 def save_comparison_results(results, save_dir="results/architecture_comparison"):
     # Asked AI for boiler plate for a function to save results (modified from save_tuning_results() in tuning.py)
-    
+
     out_dir = Path(save_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     summary_rows = []
     for r in results:
-        row = {k: v for k, v in r.items() if k not in ("mean_fold_accuracy", "mean_metrics")}
+        row = {
+            k: v
+            for k, v in r.items()
+            if k not in ("mean_fold_accuracy", "mean_metrics")
+        }
         row.update(r["mean_fold_accuracy"])  # adds mean_accuracy, std_accuracy
-        row.update(r["mean_metrics"])        # adds precision, recall, f1
+        row.update(r["mean_metrics"])  # adds precision, recall, f1
         summary_rows.append(row)
 
     summary_df = pd.DataFrame(summary_rows)
@@ -42,7 +46,7 @@ CONNECTIVITY_KIND = "tangent"
 
 if __name__ == "__main__":
     # AI generated the print statements to tell where we are in the code execution
-    
+
     print("Script started.")
 
     print("Loading ABIDE data...")
@@ -60,9 +64,14 @@ if __name__ == "__main__":
             model_kwargs["use_tanh"] = USE_TANH
 
         fold_accuracies, fold_metrics = run_cross_validation(
-            model_class, phenotypic, time_series,
-            n_splits=5, device=device,
-            lr=BEST_LR, batch_size=BEST_BATCH_SIZE, num_epochs=BEST_NUM_EPOCHS,
+            model_class,
+            phenotypic,
+            time_series,
+            n_splits=5,
+            device=device,
+            lr=BEST_LR,
+            batch_size=BEST_BATCH_SIZE,
+            num_epochs=BEST_NUM_EPOCHS,
             emphasize_corr=EMPHASIZE_CORR,
             connectivity_kind=CONNECTIVITY_KIND,
             run_label=f"{model_class.__name__}_architecture_comparison",
@@ -70,11 +79,13 @@ if __name__ == "__main__":
         )
         print(f"Done in {(time.time() - start)/60:.1f} min")
 
-        results.append({
-            "model": model_class.__name__,
-            "mean_fold_accuracy": average_fold_accuracies(fold_accuracies),
-            "mean_metrics": average_metrics(fold_metrics),
-        })
+        results.append(
+            {
+                "model": model_class.__name__,
+                "mean_fold_accuracy": average_fold_accuracies(fold_accuracies),
+                "mean_metrics": average_metrics(fold_metrics),
+            }
+        )
 
     print("\nARCHITECTURE COMPARISON COMPLETE")
     print(results)
