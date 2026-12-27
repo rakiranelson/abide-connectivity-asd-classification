@@ -10,7 +10,7 @@ Below is the performance of the `CustomMLP` model that uses:
   - tangent-space connectivity
 - Hyperparameters:
   - `lr = 0.001`, `batch_size = 32`, `num_epochs = 30`, `patience = 3`
-  - `dropout_rate = 0.15` for inputs, `dropout_rate = 0.3`for the second hidden layer
+  - `dropout_rate = 0.15` for inputs, `dropout_rate = 0.3` for the second hidden layer
 
 ### Mean performance metrics across the 5 folds (recorded [HERE](../results/final_eval/CustomMLP/summary.csv)):
 
@@ -76,7 +76,7 @@ To see what the model was actually looking at, we computed a *gradient x input* 
 ![CC200 regions by model attribution (control)](../results/region_attribution/CustomMLP_final_control.png)
 
 - The ASD-targeted and control-targeted maps highlight mostly the same regions. These two maps have a Pearson correlation of `r=0.947`.
-- predictions. We can't confirm why from this analysis alone, but it's worth flagging. One possibility is the model relies on a few strong signals when predicting control, but on many weaker, spread-out signals when predicting ASD. There's no way to confirm that's the actual reason here, though.
+- One possibility for this outcome is that the model could be picking up on a difference in signal strength rather than which regions are involved. That is, the model could be relying on many weaker, spread-out signals when predicting ASD and stronger signals when predicting control. However, we can't confirm why from this analysis alone.
 
 
 ## Limitations
